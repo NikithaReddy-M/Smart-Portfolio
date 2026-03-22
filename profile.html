@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ✅ TOP RIGHT PROFILE -->
+<img id="topProfile" src="">
+
+<h1 class="title">My Portfolio 🌐</h1>
+
+<div id="portfolio"></div>
+
+<script>
+const API = "http://localhost:5000";
+
+async function loadPortfolio(){
+
+    const projects = await fetch(API+"/projects").then(r=>r.json());
+    const skills = await fetch(API+"/skills").then(r=>r.json());
+    const certs = await fetch(API+"/certificates").then(r=>r.json());
+    const ach = await fetch(API+"/achievements").then(r=>r.json());
+    const profile = await fetch(API+"/profile").then(r=>r.json());
+
+    // PROFILE IMAGE
+    if(profile.length > 0 && profile[0].image){
+        document.getElementById("topProfile").src =
+        API + "/uploads/" + profile[0].image;
+    }
+
+    const div = document.getElementById("portfolio");
+
+    div.innerHTML = `
+    <div class="card">
+        <h2>Projects 🚀</h2>
+        ${projects.map(p=>`
+            <div class="item">
+                <b>${p.title}</b><br>
+                ${p.description}<br>
+                ${p.file ? `<a href="${API}/uploads/${p.file}" target="_blank">View</a>`:""}
+            </div><hr>
+        `).join("")}
+    </div>
+
+    <div class="card">
+        <h2>Skills 🧠</h2>
+        ${skills.map(s=>`
+            <div class="item">
+                ${s.name}
+                ${s.file ? `<a href="${API}/uploads/${s.file}" target="_blank">View</a>`:""}
+            </div>
+        `).join("")}
+    </div>
+
+    <div class="card">
+        <h2>Certificates 📜</h2>
+        ${certs.map(c=>`
+            <div class="item">
+                ${c.title}
+                ${c.file ? `<a href="${API}/uploads/${c.file}" target="_blank">View</a>`:""}
+            </div>
+        `).join("")}
+    </div>
+
+    <div class="card">
+        <h2>Achievements 🏆</h2>
+        ${ach.map(a=>`
+            <div class="item">
+                ${a.text}
+                ${a.file ? `<a href="${API}/uploads/${a.file}" target="_blank">View</a>`:""}
+            </div>
+        `).join("")}
+    </div>
+    `;
+}
+
+loadPortfolio();
+</script>
+
+</body>
+</html>

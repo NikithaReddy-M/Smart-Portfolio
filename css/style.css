@@ -1,0 +1,141 @@
+/* GLOBAL */
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:#0f172a;
+    color:white;
+}
+
+/* SIDEBAR */
+.sidebar{
+    width:220px;
+    height:100vh;
+    background:#020617;
+    position:fixed;
+    padding:20px;
+}
+
+.sidebar h2{
+    color:#3b82f6;
+}
+
+.sidebar a{
+    display:block;
+    margin:15px 0;
+    text-decoration:none;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.sidebar a:hover{
+    color:#3b82f6;
+    transform:translateX(5px);
+}
+
+/* MAIN CONTENT */
+.main{
+    margin-left:240px;
+    padding:20px;
+}
+
+/* CARD */
+.card{
+    background:#1e293b;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 0 15px rgba(59,130,246,0.3);
+    margin-top:20px;
+}
+
+/* ITEMS */
+.item{
+    margin:10px 0;
+}
+
+/* INPUTS */
+input, textarea{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border:none;
+    border-radius:6px;
+}
+
+/* BUTTON */
+button{
+    padding:10px;
+    background:#3b82f6;
+    border:none;
+    color:white;
+    border-radius:6px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#2563eb;
+    transform:scale(1.05);
+}
+
+/* LINKS */
+a{
+    color:#38bdf8;
+    text-decoration:none;
+}
+
+/* TITLE */
+.title{
+    text-align:center;
+    padding:20px;
+    font-size:30px;
+}
+
+/* PORTFOLIO GRID */
+#portfolio{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(300px,1fr));
+    gap:20px;
+    padding:20px;
+}
+
+/* 🔥 TOP RIGHT PROFILE (FINAL FIX) */
+#topProfile{
+    position:fixed;
+    top:15px;
+    right:20px;
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    object-fit:cover;
+    border:2px solid #38bdf8;
+    z-index:9999;
+    cursor:pointer;
+}
+
+/* 🚫 IMPORTANT: REMOVE FULL IMAGE ISSUE */
+img{
+    max-width:100%;
+    height:auto;
+}
+
+/* 📱 MOBILE RESPONSIVE */
+@media(max-width:600px){
+
+    .sidebar{
+        width:180px;
+    }
+
+    .main{
+        margin-left:200px;
+    }
+
+    #topProfile{
+        width:45px;
+        height:45px;
+    }
+
+    .title{
+        font-size:22px;
+    }
+}

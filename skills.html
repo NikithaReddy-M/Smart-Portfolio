@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Skills</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<script>
+if(!localStorage.getItem("token")){
+    window.location="index.html";
+}
+</script>
+
+<h1>Skills 🧠</h1>
+<a href="dashboard.html">⬅ Back</a>
+
+<div id="skills"></div>
+
+<script>
+const API="http://localhost:5000";
+
+fetch(API+"/skills")
+.then(res=>res.json())
+.then(data=>{
+    data.forEach(s=>{
+        skills.innerHTML+=`<div class="card">${s.name}</div>`;
+    });
+});
+</script>
+
+</body>
+</html>

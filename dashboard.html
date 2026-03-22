@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<script>
+// 🔐 AUTH CHECK
+if(!localStorage.getItem("token")){
+    window.location="index.html";
+}
+</script>
+
+<!-- 👤 TOP PROFILE ICON -->
+<div class="topbar">
+    <img id="topProfile" src="https://via.placeholder.com/45" onclick="openProfile()">
+</div>
+
+<!-- 📂 SIDEBAR -->
+<div class="sidebar">
+<h2>My Portfolio</h2>
+
+<a onclick="showSection('projects')">Projects</a>
+<a onclick="showSection('skills')">Skills</a>
+<a onclick="showSection('certificates')">Certificates</a>
+<a onclick="showSection('achievements')">Achievements</a>
+<a href="portfolio.html" target="_blank">🌐 Public Portfolio</a>
+
+<br>
+<button onclick="logout()">Logout</button>
+</div>
+
+<!-- 📊 MAIN -->
+<div class="main">
+
+<!-- PROJECTS -->
+<div id="projects">
+<h2>Projects</h2>
+<input id="pTitle" placeholder="Title">
+<input id="pDesc" placeholder="Description">
+<input type="file" id="pFile">
+<button onclick="addProject()">Add</button>
+<div id="projectList"></div>
+</div>
+
+<!-- SKILLS -->
+<div id="skills" style="display:none">
+<h2>Skills</h2>
+<input id="skillInput">
+<input type="file" id="skillFile">
+<button onclick="addSkill()">Add</button>
+<div id="skillsList"></div>
+</div>
+
+<!-- CERTIFICATES -->
+<div id="certificates" style="display:none">
+<h2>Certificates</h2>
+<input id="certTitle">
+<input type="file" id="certFile">
+<button onclick="addCert()">Add</button>
+<div id="certList"></div>
+</div>
+
+<!-- ACHIEVEMENTS -->
+<div id="achievements" style="display:none">
+<h2>Achievements</h2>
+<input id="achInput">
+<input type="file" id="achFile">
+<button onclick="addAch()">Add</button>
+<div id="achList"></div>
+</div>
+
+
+<script>
+const API="http://localhost:5000";
+
+// NAVIGATION
+function showSection(sec){
+    document.querySelectorAll(".main > div").forEach(d=>d.style.display="none");
+    document.getElementById(sec).style.display="block";
+}
+
+// LOGOUT
+function logout(){
+    localStorage.removeItem("token");
+    window.location="index.html";
+}
+
+// PROFILE PAGE
+function openProfile(){
+    window.location="profile.html";
+}
+
+// LOAD PROFILE IMAGE
+fetch(API+"/profile")
+.then(r=>r.json())
+.then(data=>{
+    if(data.length>0 && data[0].image){
+        document.getElementById("topProfile").src =
+        API+"/uploads/"+data[0].image;
+    }
+});
+
+// ================= PROJECT =================
+async function addProject(){
+    const d=new FormData();
+    d.append("title",pTitle.value);
+    d.append("description",pDesc.value);
+    d.append("file",pFile.files[0]);
+
+    await fetch(API+"/addProject",{method:"POST",body:d});
+    loadProjects();
+}
+
+function loadProjects(){
+    fetch(API+"/projects")
+    .then(r=>r.json())
+    .then(data=>{
+        projectList.innerHTML="";
+        data.forEach(p=>{
+            projectList.innerHTML+=`
+            <div class="card">
+            ${p.title} - ${p.description}
+            <br>
+            <a href="${API}/uploads/${p.file}" target="_blank">View</a>
+            <button onclick="delProject('${p._id}')">Delete</button>
+            </div>`;
+        });
+    });
+}
+
+function delProject(id){
+    fetch(API+"/deleteProject/"+id,{method:"DELETE"})
+    .then(loadProjects);
+}
+
+// ================= SKILLS =================
+async function addSkill(){
+    const d=new FormData();
+    d.append("name",skillInput.value);
+    d.append("file",skillFile.files[0]);
+
+    await fetch(API+"/addSkill",{method:"POST",body:d});
+    loadSkills();
+}
+
+function loadSkills(){
+    fetch(API+"/skills")
+    .then(r=>r.json())
+    .then(data=>{
+        skillsList.innerHTML="";
+        data.forEach(s=>{
+            skillsList.innerHTML+=`
+            <div class="card">
+            ${s.name}
+            ${s.file?`<a href="${API}/uploads/${s.file}">View</a>`:""}
+            <button onclick="delSkill('${s._id}')">Delete</button>
+            </div>`;
+        });
+    });
+}
+
+function delSkill(id){
+    fetch(API+"/deleteSkill/"+id,{method:"DELETE"})
+    .then(loadSkills);
+}
+
+// ================= CERT =================
+async function addCert(){
+    const d=new FormData();
+    d.append("title",certTitle.value);
+    d.append("file",certFile.files[0]);
+
+    await fetch(API+"/addCertificate",{method:"POST",body:d});
+    loadCert();
+}
+
+function loadCert(){
+    fetch(API+"/certificates")
+    .then(r=>r.json())
+    .then(data=>{
+        certList.innerHTML="";
+        data.forEach(c=>{
+            certList.innerHTML+=`
+            <div class="card">
+            ${c.title}
+            <a href="${API}/uploads/${c.file}">View</a>
+            <button onclick="delCert('${c._id}')">Delete</button>
+            </div>`;
+        });
+    });
+}
+
+function delCert(id){
+    fetch(API+"/deleteCertificate/"+id,{method:"DELETE"})
+    .then(loadCert);
+}
+
+// ================= ACH =================
+async function addAch(){
+    const d=new FormData();
+    d.append("text",achInput.value);
+    d.append("file",achFile.files[0]);
+
+    await fetch(API+"/addAchievement",{method:"POST",body:d});
+    loadAch();
+}
+
+function loadAch(){
+    fetch(API+"/achievements")
+    .then(r=>r.json())
+    .then(data=>{
+        achList.innerHTML="";
+        data.forEach(a=>{
+            achList.innerHTML+=`
+            <div class="card">
+            ${a.text}
+            ${a.file?`<a href="${API}/uploads/${a.file}">View</a>`:""}
+            <button onclick="delAch('${a._id}')">Delete</button>
+            </div>`;
+        });
+    });
+}
+
+function delAch(id){
+    fetch(API+"/deleteAchievement/"+id,{method:"DELETE"})
+    .then(loadAch);
+}
+
+// INITIAL LOAD
+loadProjects();
+loadSkills();
+loadCert();
+loadAch();
+
+</script>
+
+</body>
+</html> 

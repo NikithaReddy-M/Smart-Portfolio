@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Portfolio</title>
+
+    <!-- 🔥 FORCE STYLE (NO EXTERNAL CSS ISSUE) -->
+    <style>
+        body{
+            margin:0;
+            font-family:Arial, Helvetica, sans-serif;
+            background:linear-gradient(135deg, #020617, #0f172a);
+            color:white;
+        }
+
+        .title{
+            text-align:center;
+            padding:25px;
+            font-size:32px;
+            color:#3b82f6;
+        }
+
+        #portfolio{
+            display:grid;
+            grid-template-columns:repeat(auto-fit, minmax(300px,1fr));
+            gap:20px;
+            padding:20px;
+        }
+
+        .card{
+            background:#020617;
+            border:1px solid rgba(59,130,246,0.2);
+            padding:20px;
+            border-radius:14px;
+            box-shadow:0 0 20px rgba(59,130,246,0.2);
+            transition:0.3s;
+        }
+
+        .card:hover{
+            transform:translateY(-5px);
+            box-shadow:0 0 25px rgba(59,130,246,0.4);
+        }
+
+        .card h2{
+            color:#38bdf8;
+        }
+
+        .item{
+            margin:10px 0;
+            padding:10px;
+            background:#0f172a;
+            border-radius:8px;
+        }
+
+        a{
+            color:#60a5fa;
+            text-decoration:none;
+        }
+
+        a:hover{
+            text-decoration:underline;
+        }
+
+        @media(max-width:600px){
+            .title{
+                font-size:24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<h1 class="title">My Portfolio 🌐</h1>
+
+<div id="portfolio"></div>
+
+<script>
+const API = "http://localhost:5000";
+
+async function loadPortfolio(){
+
+    const projects = await fetch(API+"/projects").then(r=>r.json());
+    const skills = await fetch(API+"/skills").then(r=>r.json());
+    const certs = await fetch(API+"/certificates").then(r=>r.json());
+    const ach = await fetch(API+"/achievements").then(r=>r.json());
+
+    const div = document.getElementById("portfolio");
+
+    div.innerHTML = `
+    
+    <div class="card">
+        <h2>Projects 🚀</h2>
+        ${projects.map(p=>`
+            <div class="item">
+                <b>${p.title}</b><br>
+                ${p.description}<br>
+                ${p.file ? `<a href="${API}/uploads/${p.file}" target="_blank">View</a>`:""}
+            </div>
+        `).join("")}
+    </div>
+
+    <div class="card">
+        <h2>Skills 🧠</h2>
+        ${skills.map(s=>`
+            <div class="item">
+                ${s.name}
+                ${s.file ? `<a href="${API}/uploads/${s.file}" target="_blank">View</a>`:""}
+            </div>
+        `).join("")}
+    </div>
+
+    <div class="card">
+        <h2>Certificates 📜</h2>
+        ${certs.map(c=>`
+            <div class="item">
+                ${c.title}
+                ${c.file ? `<a href="${API}/uploads/${c.file}" target="_blank">View</a>`:""}
+            </div>
+        `).join("")}
+    </div>
+
+    <div class="card">
+        <h2>Achievements 🏆</h2>
+        ${ach.map(a=>`
+            <div class="item">
+                ${a.text}
+                ${a.file ? `<a href="${API}/uploads/${a.file}" target="_blank">View</a>`:""}
+            </div>
+        `).join("")}
+    </div>
+    `;
+}
+
+loadPortfolio();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Achievements</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<script>
+if(!localStorage.getItem("token")){
+    window.location="index.html";
+}
+</script>
+
+<h1>Achievements 🏆</h1>
+<a href="dashboard.html">⬅ Back</a>
+
+<div id="ach"></div>
+
+<script>
+const API="http://localhost:5000";
+
+fetch(API+"/achievements")
+.then(res=>res.json())
+.then(data=>{
+    data.forEach(a=>{
+        ach.innerHTML+=`<div class="card">${a.text}</div>`;
+    });
+});
+</script>
+
+</body>
+</html>

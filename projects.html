@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Projects</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<script>
+if(!localStorage.getItem("token")){
+    window.location="index.html";
+}
+</script>
+
+<h1>Projects 📁</h1>
+<a href="dashboard.html">⬅ Back</a>
+
+<div id="projects"></div>
+
+<script>
+const API="http://localhost:5000";
+
+fetch(API+"/projects")
+.then(res=>res.json())
+.then(data=>{
+    data.forEach(p=>{
+        projects.innerHTML+=`
+        <div class="card">
+            <h3>${p.title}</h3>
+            <p>${p.description}</p>
+            <a href="${API}/uploads/${p.file}" target="_blank">View</a>
+        </div>`;
+    });
+});
+</script>
+
+</body>
+</html>

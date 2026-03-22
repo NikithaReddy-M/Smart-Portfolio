@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Certificates</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<script>
+if(!localStorage.getItem("token")){
+    window.location="index.html";
+}
+</script>
+
+<h1>Certificates 📜</h1>
+<a href="dashboard.html">⬅ Back</a>
+
+<div id="certs"></div>
+
+<script>
+const API="http://localhost:5000";
+
+fetch(API+"/certificates")
+.then(res=>res.json())
+.then(data=>{
+    data.forEach(c=>{
+        certs.innerHTML+=`
+        <div class="card">
+            <p>${c.title}</p>
+            <a href="${API}/uploads/${c.file}" target="_blank">View</a>
+        </div>`;
+    });
+});
+</script>
+
+</body>
+</html>
